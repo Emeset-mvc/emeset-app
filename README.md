@@ -637,7 +637,18 @@ Un cop tenim instal·lades les dependències, podem executar les diferents eines
 
 Si els fitxers tenen l'extensió .ts seran transpilats de TypeScript a Javascript.
 
+# Generació de plantilles amb la CLI
 
+Executa aquestes ordres des de l'arrel del projecte amb les dependències de Composer instal·lades (`composer install`).
 
+```bash
+php emeset.php make:page Productes
+php emeset.php make:model Producte
+php emeset.php make:route --controller Productes --method index productes
+```
+
+- `make:page` crea el controlador `App/Controllers/Productes.php` amb el mètode `index()` i la vista `App/Views/productes.php`.
+- `make:model` crea una classe buida a `App/Models/Producte.php`.
+- `make:route` afegeix una ruta GET a `App/routes.php`. Amb `--method` pots indicar qualsevol mètode públic que existeixi al controlador. L'exemple utilitza `index` perquè és el mètode que crea `make:page`.
 
 #FpInfor #DawMp07 #DawMp07Uf01 #DawMp07Uf02 #DawMp07Uf03 #DawMp07Uf04
