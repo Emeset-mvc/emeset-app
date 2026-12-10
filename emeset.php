@@ -34,4 +34,24 @@ $cli->addCommand(
     "Mostra la configuració de l'aplicació"
 );
 
+$cli->addCommand(
+    "make:page",
+    [App\Commands\Scaffold::class, "page"],
+    "Crea la plantilla d'un controlador i la seva vista"
+)->arg("name", "Nom del controlador", true);
+
+$cli->addCommand(
+    "make:model",
+    [App\Commands\Scaffold::class, "model"],
+    "Crea la plantilla d'un model"
+)->arg("name", "Nom del model", true);
+
+$cli->addCommand(
+    "make:route",
+    [App\Commands\Scaffold::class, "route"],
+    "Afegeix una ruta GET a App/routes.php"
+)->opt("controller", "Nom del controlador", true)
+    ->opt("method", "Mètode del controlador", true)
+    ->arg("path", "Camí de la ruta", true);
+
 $cli->run();
